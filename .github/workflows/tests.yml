@@ -24,9 +24,11 @@ jobs:
           # The image entrypoint reads the database settings from HOST/USER/PASSWORD.
           docker run --rm --network odoo -e HOST=db -e USER=odoo -e PASSWORD=odoo \
             -v "$PWD/account_statement_import_wave:/mnt/extra-addons/account_statement_import_wave:ro" \
+            -v "$PWD/account_statement_import_online_wave:/mnt/extra-addons/account_statement_import_online_wave:ro" \
             -v "$PWD/oca/bank-statement-import:/mnt/bsi:ro" \
             -v "$PWD/oca/account-reconcile:/mnt/ar:ro" odoo:19 \
             odoo -d test --addons-path=/mnt/extra-addons,/mnt/bsi,/mnt/ar,/usr/lib/python3/dist-packages/odoo/addons \
-            -i account_statement_import_wave --test-enable --test-tags=/account_statement_import_wave \
+            -i account_statement_import_wave,account_statement_import_online_wave --test-enable \
+            --test-tags=/account_statement_import_wave,/account_statement_import_online_wave \
             --stop-after-init 2>&1 | tee odoo.log
           grep -E "0 failed, 0 error\(s\) of [1-9][0-9]* tests" odoo.log
