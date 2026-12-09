@@ -1,0 +1,55 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_statement_import_online_wave
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Koffi Modeste Junior\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+"Language: fr\n"
+
+#. module: account_statement_import_online_wave
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wave.online_bank_statement_provider_form
+msgid "API Key"
+msgstr "Clé API"
+
+#. module: account_statement_import_online_wave
+#: model_terms:ir.ui.view,arch_db:account_statement_import_online_wave.online_bank_statement_provider_form
+msgid "API base"
+msgstr "URL de base de l'API"
+
+#. module: account_statement_import_online_wave
+#. odoo-python
+#: code:addons/account_statement_import_online_wave/models/online_bank_statement_provider.py:0
+msgid "Reversal: %(label)s"
+msgstr "Annulation : %(label)s"
+
+#. module: account_statement_import_online_wave
+#. odoo-python
+#: code:addons/account_statement_import_online_wave/models/online_bank_statement_provider.py:0
+msgid "Set the Wave API key on the provider."
+msgstr "Renseignez la clé API Wave sur le fournisseur."
+
+#. module: account_statement_import_online_wave
+#. odoo-python
+#: code:addons/account_statement_import_online_wave/models/online_bank_statement_provider.py:0
+msgid "Wave API call failed: %(path)s: %(code)s"
+msgstr "Échec de l'appel à l'API Wave : %(path)s : %(code)s"
+
+#. module: account_statement_import_online_wave
+#. odoo-python
+#: code:addons/account_statement_import_online_wave/models/online_bank_statement_provider.py:0
+msgid "Wave API unreachable: %(reason)s"
+msgstr "API Wave injoignable : %(reason)s"
+
+#. module: account_statement_import_online_wave
+#. odoo-python
+#: code:addons/account_statement_import_online_wave/models/online_bank_statement_provider.py:0
+msgid "Wave fees: %(fee)s"
+msgstr "Frais Wave : %(fee)s"

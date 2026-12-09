@@ -18,6 +18,15 @@ Il s'appuie sur le module OCA `account_statement_import_sheet_file` : les lignes
 - Les frais sont repris dans les notes de la ligne. L'identifiant de transaction Wave rend chaque ligne unique : réimporter le même fichier ne crée pas de doublon.
 - Variante **Wave (CSV, separate fees)** : chaque ligne avec frais devient deux lignes, le **montant brut** (net + frais) et une ligne **« Frais : … »** négative, à rapprocher avec un compte de charges (frais bancaires). Le total et le solde du relevé restent identiques. Pour un autre modèle d'import, renseignez le champ **Colonne des frais**.
 
+### Import automatique par l'API Wave (module `account_statement_import_online_wave`)
+
+Sans fichier : le module `account_statement_import_online_wave` récupère les transactions par la [Balance & Reconciliation API](https://docs.wave.com/balance-api) de Wave (`GET /v1/transactions`) et crée les relevés à intervalle régulier. Il s'appuie sur le module OCA `account_statement_import_online`.
+
+- Dans le journal Wave (devise XOF), choisissez la source **Online** puis le service **Wave**, et collez la clé API du portefeuille marchand (créée dans le portail développeur Wave Business, réservée aux administrateurs et comptables).
+- Montant de chaque ligne = variation du solde Wave (net de frais, comme dans la doc Wave) ; les frais sont repris dans les notes. Une annulation (`is_reversal`) devient une ligne « Annulation : … » distincte. Les transactions dans une autre devise que celle du journal sont ignorées.
+- Réimporter une période ne crée pas de doublon (identifiant de transaction Wave). Les numéros de téléphone des contreparties ne sont jamais enregistrés.
+- Limites : Wave ne publie ni bac à sable ni clé de test ; le module est testé avec des réponses simulées conformes à la documentation, à valider sur un vrai compte. Les clés avec signature des requêtes activée ne sont pas encore prises en charge.
+
 ### Colonnes attendues (à vérifier)
 
 Wave ne publie pas de format officiel d'export. Les noms de colonnes ci-dessous sont une hypothèse, à comparer avec un export réel :
@@ -67,6 +76,15 @@ It builds on the OCA module `account_statement_import_sheet_file`: imported line
 - The imported amount is the **net amount** (after Wave fees): it is what actually moves on the wallet, so the statement balance matches the Wave balance.
 - Fees are kept in the line notes. The Wave transaction id makes each line unique: importing the same file again creates no duplicate.
 - **Wave (CSV, separate fees)** variant: each line with fees becomes two lines, the **gross amount** (net + fees) and a negative **"Fees: …"** line, to reconcile with an expense account (bank charges). The statement total and balance stay the same. For another import mapping, fill in the **Fee Column** field.
+
+### Automatic import through the Wave API (`account_statement_import_online_wave` module)
+
+No file needed: the `account_statement_import_online_wave` module pulls transactions from the Wave [Balance & Reconciliation API](https://docs.wave.com/balance-api) (`GET /v1/transactions`) and creates statements on a schedule. It builds on the OCA module `account_statement_import_online`.
+
+- On the Wave journal (XOF currency), choose the **Online** source and the **Wave** service, then paste the merchant wallet API key.
+- Each line amount is the change in the Wave balance (net of fees, as documented by Wave); fees are kept in the notes. A reversal (`is_reversal`) becomes a separate "Reversal: …" line. Transactions in another currency than the journal's are skipped.
+- Pulling a period again creates no duplicate (Wave transaction id). Counterparty phone numbers are never stored.
+- Limits: Wave publishes no sandbox or test key; the module is tested with simulated responses that follow the documentation, to be validated on a real account. Keys with request signing enabled are not supported yet.
 
 ### Expected columns (to be checked)
 
